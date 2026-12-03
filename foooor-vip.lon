@@ -1,0 +1,5 @@
+# foooor.com 全部笔记解锁（需登录站点，登录后生效）
+# 原理：把 /apis/foooor/authInfo 和 /userInfo 响应里的 memberLevel 改成 2（永久会员）
+# 站点每页加载都会拉取 authInfo 并缓存到 localStorage，VIP 页据此显示完整内容
+[Script]
+http-response ^https?://(www\.)?foooor\.com/apis/foooor/(authInfo|userInfo)$ script-path=https://raw.githubusercontent.com/harmonizr/foooor-loon/main/foooor-vip.js,tag=foooor-vip,requires-body=true,timeout=10,enable=true
